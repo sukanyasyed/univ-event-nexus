@@ -6,6 +6,11 @@ import {
   MessageSquare,
   UserCircle,
   LogOut,
+  Plus,
+  CheckSquare,
+  UserCog,
+  Image,
+  Award,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import {
@@ -35,14 +40,33 @@ export function DashboardSidebar() {
       { title: 'Profile', url: '/profile', icon: UserCircle },
     ];
 
-    if (profile?.role === 'student') {
+    if (profile?.role === 'admin') {
       return [
         ...commonItems,
-        { title: 'Feedback', url: '/feedback', icon: MessageSquare },
+        { title: 'Manage Events', url: '/admin/manage-events', icon: CheckSquare },
+        { title: 'Manage Users', url: '/admin/manage-users', icon: UserCog },
+        { title: 'Manage Feedback', url: '/admin/manage-feedback', icon: MessageSquare },
+        { title: 'Create Notice', url: '/create-notice', icon: Plus },
+        { title: 'Gallery', url: '/event-gallery', icon: Image },
       ];
     }
 
-    return commonItems;
+    if (profile?.role === 'faculty') {
+      return [
+        ...commonItems,
+        { title: 'Create Event', url: '/faculty/create-event', icon: Plus },
+        { title: 'Create Club', url: '/faculty/create-club', icon: Plus },
+        { title: 'Create Notice', url: '/create-notice', icon: Plus },
+        { title: 'Attendance', url: '/faculty/attendance', icon: CheckSquare },
+        { title: 'Gallery', url: '/event-gallery', icon: Image },
+      ];
+    }
+
+    return [
+      ...commonItems,
+      { title: 'Feedback', url: '/feedback', icon: MessageSquare },
+      { title: 'Certificates', url: '/certificates', icon: Award },
+    ];
   };
 
   const items = getNavItems();

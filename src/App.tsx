@@ -15,6 +15,15 @@ import Events from "./pages/Events";
 import Notices from "./pages/Notices";
 import Feedback from "./pages/Feedback";
 import Profile from "./pages/Profile";
+import CreateNotice from "./pages/CreateNotice";
+import EventGallery from "./pages/EventGallery";
+import Certificates from "./pages/Certificates";
+import ManageEvents from "./pages/admin/ManageEvents";
+import ManageUsers from "./pages/admin/ManageUsers";
+import ManageFeedback from "./pages/admin/ManageFeedback";
+import CreateEvent from "./pages/faculty/CreateEvent";
+import CreateClub from "./pages/faculty/CreateClub";
+import Attendance from "./pages/faculty/Attendance";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -44,6 +53,15 @@ const App = () => (
             <Route path="/notices" element={<ProtectedRoute><DashboardLayout><Notices /></DashboardLayout></ProtectedRoute>} />
             <Route path="/feedback" element={<ProtectedRoute><DashboardLayout><Feedback /></DashboardLayout></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><DashboardLayout><Profile /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/create-notice" element={<ProtectedRoute><DashboardLayout><CreateNotice /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/event-gallery" element={<ProtectedRoute><DashboardLayout><EventGallery /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/certificates" element={<ProtectedRoute><DashboardLayout><Certificates /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/admin/manage-events" element={<ProtectedRoute><DashboardLayout><ManageEvents /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/admin/manage-users" element={<ProtectedRoute><DashboardLayout><ManageUsers /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/admin/manage-feedback" element={<ProtectedRoute><DashboardLayout><ManageFeedback /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/faculty/create-event" element={<ProtectedRoute><DashboardLayout><CreateEvent /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/faculty/create-club" element={<ProtectedRoute><DashboardLayout><CreateClub /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/faculty/attendance" element={<ProtectedRoute><DashboardLayout><Attendance /></DashboardLayout></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>
